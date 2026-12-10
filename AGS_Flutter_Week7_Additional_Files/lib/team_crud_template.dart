@@ -45,18 +45,18 @@ const String inputHintText = 'Enter a new cafe order...';
 /// - Contacts: Icons.phone
 /// - Habits: Icons.fitness_center
 /// - Goals: Icons.flag
-const IconData itemIcon = Icons.cafe;
+const IconData itemIcon = Icons.local_cafe;
 
 /// 5. Your team theme accent color
 /// Examples: Color(0xFF0E7C86) [Teal], Color(0xFF2563EB) [Blue], Color(0xFF7C3AED) [Purple]
-const Color themeColor = Color(0xFF6F4E37);
+const Color themeColor = Color(0xFF168BC5);
 
 /// 6. Category / Tag options for your team app
 /// Examples:
 /// - Tasky: ['General', 'Priority', 'Review']
 /// - PocketWise: ['Food', 'Transport', 'Study']
 /// - HabitHero: ['Morning', 'Afternoon', 'Evening']
-const List<String> itemCategories = ['Iced Caramel Latte', 'Matcha', 'Espresso', 'Cappuccino', 'Mocha', 'Americano', 'Hot Chocolate', 'Tea', 'Smoothie'];
+const List<String> itemCategories = [ 'Coffee','Non coffee','Tea', 'Pastry',];
 
 /// 7. Default starter items for your team app
 final List<TeamItem> defaultStarterItems = [
@@ -154,9 +154,9 @@ class TeamApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(
           seedColor: themeColor,
           primary: themeColor,
-          surface: const Color(0xFFF7F2EC),
+          surface: const Color(0xFFFFFFFF),
         ),
-        scaffoldBackgroundColor: const Color(0xFFF7F2EC),
+        scaffoldBackgroundColor: const Color(0xFFEAF6FD),
       ),
       home: const WelcomeScreen(),
     );
@@ -235,7 +235,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF1A1A2E), // Alta Dark Design Token
+      backgroundColor: const Color(0xFF102A43), // Alta Dark Design Token
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -319,7 +319,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                   filled: true,
-                                  fillColor: const Color(0xFFFAFAF7),
+                                  fillColor: const Color(0xFFFFFFFF),
                                 ),
                                 validator: (val) {
                                   if (val == null || val.trim().isEmpty) {
@@ -562,7 +562,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final activeCount = _items.where((i) => !i.isCompleted).length;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F2EC),
+      backgroundColor: const Color(0xFFEAF6FD),
       appBar: AppBar(
         title: const Text(appTitle),
         backgroundColor: themeColor,
@@ -657,12 +657,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.insights, size: 16, color: Color(0xFF0A5A61)),
+                    const Icon(Icons.insights, size: 16, color: Color(0xFF087CB5)),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         'Total Estimated Value: ${formatIDR(_items.length * 25000)} ($activeCount pending)',
-                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF0A5A61)),
+                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF087CB5)),
                       ),
                     ),
                   ],
