@@ -56,7 +56,11 @@ const Color themeColor = Color(0xFF168BC5);
 /// - Tasky: ['General', 'Priority', 'Review']
 /// - PocketWise: ['Food', 'Transport', 'Study']
 /// - HabitHero: ['Morning', 'Afternoon', 'Evening']
-const List<String> itemCategories = [ 'Coffee','Non coffee','Tea', 'Pastry',];
+const List<String> itemCategories = [
+  'Coffee',
+  'Tea',
+  'Pastry',
+];
 
 /// 7. Default starter items for your team app
 final List<TeamItem> defaultStarterItems = [
@@ -222,7 +226,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     // so pressing back does not return to the Welcome Shell.
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (_) => DashboardScreen(initialUserName: enteredName)),
+      MaterialPageRoute(
+          builder: (_) => DashboardScreen(initialUserName: enteredName)),
     );
   }
 
@@ -239,7 +244,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 32.0),
+            padding:
+                const EdgeInsets.symmetric(horizontal: 24.0, vertical: 32.0),
             child: _isLoading
                 ? const CircularProgressIndicator(color: themeColor)
                 : Form(
@@ -255,7 +261,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             shape: BoxShape.circle,
                             border: Border.all(color: themeColor, width: 2),
                           ),
-                          child: const Icon(itemIcon, size: 64, color: Colors.white),
+                          child: const Icon(itemIcon,
+                              size: 64, color: Colors.white),
                         ),
                         const SizedBox(height: 20),
 
@@ -272,7 +279,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                         const SizedBox(height: 6),
                         Text(
                           'Alta Global School · Mobile App Development',
-                          style: TextStyle(fontSize: 13, color: Colors.white.withValues(alpha: 0.7)),
+                          style: TextStyle(
+                              fontSize: 13,
+                              color: Colors.white.withValues(alpha: 0.7)),
                         ),
                         const SizedBox(height: 32),
 
@@ -304,7 +313,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                               const SizedBox(height: 6),
                               const Text(
                                 'Strategy 2 Shell: Enter your name to store in phone disk and unlock the $itemNoun dashboard.',
-                                style: TextStyle(fontSize: 12, color: Colors.black54),
+                                style: TextStyle(
+                                    fontSize: 12, color: Colors.black54),
                               ),
                               const SizedBox(height: 20),
 
@@ -314,7 +324,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                                 decoration: InputDecoration(
                                   labelText: 'Student / User Name',
                                   hintText: 'e.g., Meldi, Alex, Sarah',
-                                  prefixIcon: const Icon(Icons.person, color: themeColor),
+                                  prefixIcon: const Icon(Icons.person,
+                                      color: themeColor),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(10),
                                   ),
@@ -337,7 +348,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: themeColor,
                                   foregroundColor: Colors.white,
-                                  padding: const EdgeInsets.symmetric(vertical: 14),
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 14),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(10),
                                   ),
@@ -347,7 +359,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                                   _existingSavedName != null
                                       ? 'Continue as $_existingSavedName'
                                       : 'Enter $appTitle Dashboard',
-                                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                                  style: const TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.bold),
                                 ),
                               ),
                             ],
@@ -357,14 +371,16 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
                         // Metaphor / Strategy Note
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 10),
                           decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: 0.08),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: const Text(
                             'Strategy 2: Lightweight Welcome Shell → Core Engine Router',
-                            style: TextStyle(fontSize: 11, color: Colors.white70),
+                            style:
+                                TextStyle(fontSize: 11, color: Colors.white70),
                           ),
                         ),
                       ],
@@ -413,14 +429,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Future<void> _loadAllSavedData() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final String savedName = prefs.getString(_userNameKey) ?? widget.initialUserName ?? 'Student';
-      final List<String>? savedJsonList = prefs.getStringList(_itemsKey) ?? prefs.getStringList('team_items_list');
+      final String savedName =
+          prefs.getString(_userNameKey) ?? widget.initialUserName ?? 'Student';
+      final List<String>? savedJsonList = prefs.getStringList(_itemsKey) ??
+          prefs.getStringList('team_items_list');
 
       if (!mounted) return;
       setState(() {
         _userName = savedName;
         if (savedJsonList != null && savedJsonList.isNotEmpty) {
-          _items = savedJsonList.map((str) => TeamItem.fromRawString(str)).toList();
+          _items =
+              savedJsonList.map((str) => TeamItem.fromRawString(str)).toList();
         } else {
           _items = defaultStarterItems.map((item) => item.clone()).toList();
         }
@@ -437,7 +456,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Future<void> _persistItems() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final encodedList = _items.map((item) => jsonEncode(item.toJson())).toList();
+      final encodedList =
+          _items.map((item) => jsonEncode(item.toJson())).toList();
       await prefs.setStringList(_itemsKey, encodedList);
     } catch (_) {}
   }
@@ -470,34 +490,44 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   // CRUD: CREATE
-  void _addItem() {
-    final text = _itemInputController.text.trim();
-    if (text.isEmpty) return;
+void _addItem() {
+  final text = _itemInputController.text.trim();
 
-    final newItem = TeamItem(
-      title: text,
-      date: _selectedDate,
-      category: _selectedCategory,
+  if (text.isEmpty) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Please enter a valid $itemNoun name!'),
+      ),
     );
-
-    setState(() {
-      _items.insert(0, newItem);
-      _itemInputController.clear();
-      _selectedDate = DateTime.now();
-    });
-
-    _persistItems();
-
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Added $itemNoun: "$text" for ${DateFormat('d MMM').format(newItem.date)}'),
-          backgroundColor: themeColor,
-          duration: const Duration(seconds: 2),
-        ),
-      );
-    }
+    return;
   }
+
+  final newItem = TeamItem(
+    title: text,
+    date: _selectedDate,
+    category: _selectedCategory,
+  );
+
+  setState(() {
+    _items.insert(0, newItem);
+    _itemInputController.clear();
+    _selectedDate = DateTime.now();
+  });
+
+  _persistItems();
+
+  if (mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          'Added $itemNoun: "$text" for ${DateFormat('d MMM').format(newItem.date)}',
+        ),
+        backgroundColor: themeColor,
+        duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+}
 
   // CRUD: TOGGLE COMPLETE
   void _toggleItemStatus(int index) {
@@ -537,8 +567,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
   // Filtered Items Getter
   List<TeamItem> get _filteredItems {
     if (_selectedFilter == 'All') return _items;
-    if (_selectedFilter == 'Active') return _items.where((i) => !i.isCompleted).toList();
-    if (_selectedFilter == 'Completed') return _items.where((i) => i.isCompleted).toList();
+    if (_selectedFilter == 'Active')
+      return _items.where((i) => !i.isCompleted).toList();
+    if (_selectedFilter == 'Completed')
+      return _items.where((i) => i.isCompleted).toList();
     return _items.where((i) => i.category == _selectedFilter).toList();
   }
 
@@ -593,6 +625,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ],
       ),
       body: SafeArea(
+        child: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: Column(
@@ -602,11 +635,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
               // 1. GREETING CARD (WEEK 14 STORAGE + STRATEGY 2 STATE)
               // -------------------------------------------------------------
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: themeColor.withValues(alpha: 0.3), width: 1.5),
+                  border: Border.all(
+                      color: themeColor.withValues(alpha: 0.3), width: 1.5),
                 ),
                 child: Row(
                   children: [
@@ -630,7 +665,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           ),
                           Text(
                             'Today: ${DateFormat('EEEE, d MMM yyyy').format(DateTime.now())}',
-                            style: const TextStyle(fontSize: 11, color: Colors.black54),
+                            style: const TextStyle(
+                                fontSize: 11, color: Colors.black54),
                           ),
                         ],
                       ),
@@ -638,7 +674,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     TextButton.icon(
                       onPressed: _handleLogout,
                       icon: const Icon(Icons.swap_horiz, size: 16),
-                      label: const Text('Switch', style: TextStyle(fontSize: 12)),
+                      label:
+                          const Text('Switch', style: TextStyle(fontSize: 12)),
                       style: TextButton.styleFrom(foregroundColor: themeColor),
                     ),
                   ],
@@ -650,19 +687,24 @@ class _DashboardScreenState extends State<DashboardScreen> {
               // WEEK 16 INTL CURRENCY & SUMMARY STRIP
               // -------------------------------------------------------------
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                 decoration: BoxDecoration(
                   color: const Color(0xFFE8F4FD),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.insights, size: 16, color: Color(0xFF087CB5)),
+                    const Icon(Icons.insights,
+                        size: 16, color: Color(0xFF087CB5)),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         'Total Estimated Value: ${formatIDR(_items.length * 25000)} ($activeCount pending)',
-                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF087CB5)),
+                        style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFF087CB5)),
                       ),
                     ),
                   ],
@@ -696,12 +738,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             controller: _itemInputController,
                             decoration: InputDecoration(
                               hintText: inputHintText,
-                              prefixIcon: const Icon(itemIcon, color: themeColor),
+                              prefixIcon:
+                                  const Icon(itemIcon, color: themeColor),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(8),
-                                borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+                                borderSide:
+                                    const BorderSide(color: Color(0xFFCBD5E1)),
                               ),
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                              contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 12),
                             ),
                             onSubmitted: (_) => _addItem(),
                           ),
@@ -714,8 +759,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           style: ElevatedButton.styleFrom(
                             backgroundColor: themeColor,
                             foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 14, vertical: 14),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8)),
                           ),
                         ),
                       ],
@@ -735,8 +782,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           ),
                           style: OutlinedButton.styleFrom(
                             foregroundColor: themeColor,
-                            side: BorderSide(color: themeColor.withValues(alpha: 0.5)),
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                            side: BorderSide(
+                                color: themeColor.withValues(alpha: 0.5)),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 8),
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -751,11 +800,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 return Padding(
                                   padding: const EdgeInsets.only(right: 6.0),
                                   child: ChoiceChip(
-                                    label: Text(cat, style: const TextStyle(fontSize: 11)),
+                                    label: Text(cat,
+                                        style: const TextStyle(fontSize: 11)),
                                     selected: isSelected,
-                                    selectedColor: themeColor.withValues(alpha: 0.2),
+                                    selectedColor:
+                                        themeColor.withValues(alpha: 0.2),
                                     onSelected: (val) {
-                                      if (val) setState(() => _selectedCategory = cat);
+                                      if (val)
+                                        setState(() => _selectedCategory = cat);
                                     },
                                   ),
                                 );
@@ -789,9 +841,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     children: ['All', 'Active', 'Completed'].map((filter) {
                       final isSelected = _selectedFilter == filter;
                       return FilterChip(
-                        label: Text(filter, style: const TextStyle(fontSize: 11)),
+                        label:
+                            Text(filter, style: const TextStyle(fontSize: 11)),
                         selected: isSelected,
-                        onSelected: (_) => setState(() => _selectedFilter = filter),
+                        onSelected: (_) =>
+                            setState(() => _selectedFilter = filter),
                       );
                     }).toList(),
                   ),
@@ -802,100 +856,118 @@ class _DashboardScreenState extends State<DashboardScreen> {
               // -------------------------------------------------------------
               // 4. DYNAMIC LISTVIEW (READ, UPDATE/TOGGLE, DELETE)
               // -------------------------------------------------------------
-              Expanded(
-                child: _filteredItems.isEmpty
-                    ? Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Icon(itemIcon, size: 52, color: Colors.black26),
-                            const SizedBox(height: 10),
-                            Text(
-                              'No ${itemNoun.toLowerCase()}s match the filter.',
-                              style: const TextStyle(fontSize: 14, color: Colors.black54),
+              _filteredItems.isEmpty
+                  ? Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(itemIcon, size: 52, color: Colors.black26),
+                          const SizedBox(height: 10),
+                          Text(
+                            'No ${itemNoun.toLowerCase()}s match the filter.',
+                            style: const TextStyle(
+                              fontSize: 14,
+                              color: Colors.black54,
                             ),
-                            const SizedBox(height: 4),
-                            const Text(
-                              'Type above and tap "Add $itemNoun"',
-                              style: TextStyle(fontSize: 11, color: Colors.black38),
+                          ),
+                          const SizedBox(height: 4),
+                          const Text(
+                            'Type above and tap "Add $itemNoun"',
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: Colors.black38,
                             ),
-                          ],
-                        ),
-                      )
-                    : ListView.builder(
-                        itemCount: _filteredItems.length,
-                        itemBuilder: (context, index) {
-                          final item = _filteredItems[index];
-                          final masterIndex = _items.indexOf(item);
-
-                          return Card(
-                            margin: const EdgeInsets.only(bottom: 8),
-                            elevation: 1,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: ListTile(
-                              leading: Checkbox(
-                                value: item.isCompleted,
-                                activeColor: themeColor,
-                                onChanged: (_) => _toggleItemStatus(masterIndex),
-                              ),
-                              title: Text(
-                                item.title,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                  color: item.isCompleted
-                                      ? Colors.black38
-                                      : const Color(0xFF1E293B),
-                                  decoration: item.isCompleted
-                                      ? TextDecoration.lineThrough
-                                      : null,
-                                ),
-                              ),
-                              subtitle: Row(
-                                children: [
-                                  // Formatted Date
-                                  const Icon(Icons.calendar_today, size: 11, color: Color(0xFF757575)),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    DateFormat('d MMM yyyy').format(item.date),
-                                    style: const TextStyle(fontSize: 11, color: Color(0xFF757575)),
-                                  ),
-                                  const SizedBox(width: 8),
-
-                                  // Category Pill
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                    decoration: BoxDecoration(
-                                      color: themeColor.withValues(alpha: 0.12),
-                                      borderRadius: BorderRadius.circular(4),
-                                    ),
-                                    child: Text(
-                                      item.category,
-                                      style: const TextStyle(
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.bold,
-                                        color: themeColor,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              trailing: IconButton(
-                                icon: const Icon(Icons.delete_outline, color: Color(0xFFEF4444)),
-                                tooltip: 'Delete this item',
-                                onPressed: () => _deleteItem(masterIndex),
-                              ),
-                            ),
-                          );
-                        },
+                          ),
+                        ],
                       ),
-              ),
-            ],
+                    )
+                  : ListView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: _filteredItems.length,
+                      itemBuilder: (context, index) {
+                        final item = _filteredItems[index];
+                        final masterIndex = _items.indexOf(item);
+
+                        return Card(
+                          margin: const EdgeInsets.only(bottom: 8),
+                          elevation: 1,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: ListTile(
+                            leading: Checkbox(
+                              value: item.isCompleted,
+                              activeColor: themeColor,
+                              onChanged: (_) =>
+                                  _toggleItemStatus(masterIndex),
+                            ),
+                            title: Text(
+                              item.title,
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: item.isCompleted
+                                    ? Colors.black38
+                                    : const Color(0xFF1E293B),
+                                decoration: item.isCompleted
+                                    ? TextDecoration.lineThrough
+                                    : null,
+                              ),
+                            ),
+                            subtitle: Row(
+                              children: [
+                                const Icon(
+                                  Icons.calendar_today,
+                                  size: 11,
+                                  color: Color(0xFF757575),
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  DateFormat('d MMM yyyy').format(item.date),
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    color: Color(0xFF757575),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6,
+                                    vertical: 2,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: themeColor.withValues(alpha: 0.12),
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: Text(
+                                    item.category,
+                                    style: const TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.bold,
+                                      color: themeColor,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            trailing: IconButton(
+                              icon: const Icon(
+                                Icons.delete_outline,
+                                color: Color(0xFFEF4444),
+                              ),
+                              tooltip: 'Delete this item',
+                              onPressed: () => _deleteItem(masterIndex),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 }
